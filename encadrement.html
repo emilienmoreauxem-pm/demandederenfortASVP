@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Renforts week-end - Police municipale</title>
+<style>
+:root{--marine:#0B1F3F;--rouge:#C8102E;--fond:#EEF1F5;--papier:#fff;--encre:#17212E;--gris:#566274;--trait:#CDD5DF;--pale:#E3E9F1;--ok:#17603F;--okf:#E2F1E9;--al:#8A4B00;--alf:#FCF0DD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--marine);color:#fff;border-bottom:5px solid var(--rouge)}
+.haut{max-width:1000px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.haut img{height:52px;width:auto}
+.haut div{flex:1;min-width:180px}
+.haut b{display:block;font-size:20px;line-height:1.25}.haut span{font-size:14px;color:#C9D4E4}
+header button{background:none;border:1px solid #6F83A3;color:#fff}
+main{max-width:1000px;margin:auto;padding:24px 20px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:36px 0 12px}
+h3{font-size:17px;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+.doux{color:var(--gris);font-size:14px}
+.bloc{background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:20px;margin:0 0 16px}
+button,.lien{font:inherit;font-weight:600;border-radius:4px;border:1px solid var(--marine);background:#fff;color:var(--marine);padding:10px 16px;min-height:44px;cursor:pointer}
+button.fort{background:var(--marine);color:#fff}
+button.danger{border-color:var(--rouge);color:var(--rouge)}
+button.nu{border-color:transparent;background:none;text-decoration:underline;padding:10px 4px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #3C7DD9;outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+label{font-weight:600;font-size:15px;display:block}
+input,textarea,select{font:inherit;width:100%;min-height:44px;padding:9px 11px;border:1px solid #98A5B6;border-radius:4px;background:#fff;color:inherit;font-weight:400;margin-top:4px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--marine);flex:none}
+.grille{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.vac{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--trait)}
+.vac:first-of-type{border-top:0}
+label.vac{font-weight:400;font-size:16px;cursor:pointer}
+.jour{flex:none;width:58px;text-align:center;border:1px solid var(--marine);border-radius:4px;overflow:hidden;background:#fff;line-height:1.1}
+.jour i{display:block;background:var(--marine);color:#fff;font-style:normal;font-size:12px;padding:3px 0;font-weight:600}
+.jour.D i,.jour.F i{background:var(--rouge)}
+.jour.D,.jour.F{border-color:var(--rouge)}
+.jour b{display:block;font-size:23px;padding-top:4px}.jour u{display:block;text-decoration:none;font-size:12px;padding-bottom:4px;color:var(--gris)}
+.vac>div:not(.jour){flex:1;min-width:0}
+.vac strong{display:block}
+.etat{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:3px;background:var(--pale);color:var(--marine);white-space:nowrap}
+.etat.ok{background:var(--okf);color:var(--ok)}.etat.al{background:var(--alf);color:var(--al)}
+.avis{padding:12px 16px;border-radius:4px;background:var(--okf);color:var(--ok);margin:0 0 16px;max-width:none}
+.avis.al{background:var(--alf);color:var(--al)}.avis.er{background:#FBE6E9;color:#94091F}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--gris);font-weight:600;border-bottom:2px solid var(--marine);padding:6px 10px 6px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--trait);padding:9px 10px 9px 0}
+.n{text-align:right;padding-right:16px}
+tr.moi td{background:#F3F6FA;font-weight:600}tr.pris td{background:var(--okf)}
+.tete{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.onglets{display:flex;gap:4px;margin:0 0 20px;border-bottom:1px solid var(--trait);flex-wrap:wrap}
+.onglets button{border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--gris)}
+.onglets button[aria-current=true]{color:var(--marine);border-color:var(--rouge)}
+details summary{cursor:pointer;font-weight:600;padding:8px 0}
+.ligne{display:grid;gap:10px;grid-template-columns:1.4fr 1fr 1fr .8fr 1.6fr auto;align-items:end;padding:12px 0;border-top:1px solid var(--trait)}
+#attente{position:fixed;left:0;right:0;top:0;height:4px;background:var(--rouge);transform-origin:left;display:none;animation:va 1.2s infinite}
+@keyframes va{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#attente{animation:none}}
+@media(max-width:720px){.ligne{grid-template-columns:1fr 1fr}main{padding:18px 14px 50px}.bloc{padding:16px 14px}h1{font-size:23px}}
+#papier{display:none}
+@media print{body{background:#fff}header,main,.demo{display:none!important}#papier{display:block}#papier section{break-after:page}#papier section:last-child{break-after:auto}#papier td,#papier th{border:1px solid #000;padding:9px;color:#000}#papier h1{border:1px solid #000;padding:12px;text-align:center;font-size:20px;margin:24px 0 10px}#papier h2{text-align:center;margin:0 0 20px}}
+
+.onglets{margin-bottom:22px}.apercu{border:1px solid var(--trait);padding:14px;max-height:340px;overflow:auto;background:#fff;border-radius:4px;margin-top:10px}
+.etape{font-size:19px;margin:0 0 6px}.g td,.g th{text-align:center}.g td:first-child,.g th:first-child{text-align:left}.g input{margin:auto;display:block}
+td input:not([type=checkbox]){margin:0;min-height:38px;padding:5px 8px}.file{display:inline-block}
+input[type=file]{border:0;padding:0;min-height:0}
+</style></head><body>
+<header><div class="haut"><div><b>Renforts week-end</b><span id="service"></span></div><button data-a="sauver">Enregistrer une sauvegarde</button></div></header>
+<main id="page"></main><div id="papier"></div>
+<script>
+var SEED = null, CLE = 'renforts-weekend-v1', D, V = { v: 'appels', id: null, an: new Date().getFullYear() }, F = null, MSG = null, STOCK = true;
+var J = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], JL = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+var M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+var MC = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+function $(i) { return document.getElementById(i); }
+function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function d(iso) { var p = iso.slice(0, 10).split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); }
+function deux(n) { return ('0' + n).slice(-2); }
+function maint() { var x = new Date(); return x.getFullYear() + '-' + deux(x.getMonth() + 1) + '-' + deux(x.getDate()) + 'T' + deux(x.getHours()) + ':' + deux(x.getMinutes()); }
+function heure(t) { return t.replace(':', 'h'); }
+function long(iso) { var x = d(iso); return JL[x.getUTCDay()] + ' ' + (x.getUTCDate() === 1 ? '1er' : x.getUTCDate()) + ' ' + M[x.getUTCMonth()] + ' ' + x.getUTCFullYear() + (iso.length > 10 ? ' à ' + heure(iso.slice(11, 16)) : ''); }
+function court(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : 'aucune'; }
+function pl(n, mot) { return n + ' ' + mot.split(' ').map(function (m) { return n > 1 ? m + 's' : m; }).join(' '); }
+function creneau(v) { return long(v.date) + ', ' + heure(v.debut) + ' - ' + heure(v.fin) + (v.libelle ? ' (' + v.libelle + ')' : ''); }
+function tuile(iso) { var x = d(iso), j = x.getUTCDay(); return '<div class="jour ' + (j === 0 ? 'D' : '') + '" aria-hidden="true"><i>' + J[j] + '</i><b>' + x.getUTCDate() + '</b><u>' + MC[x.getUTCMonth()] + '</u></div>'; }
+function vac(v, bas) { return '<div class="vac">' + tuile(v.date) + '<div><strong>' + h(long(v.date)) + ', ' + heure(v.debut) + ' - ' + heure(v.fin) + '</strong><span class="doux">' + h(v.libelle ? v.libelle + ' · ' : '') + bas + '</span></div></div>'; }
+
+/* ---------- Données ---------- */
+function depart() {
+  if (!SEED) SEED = { ag: [], hist: [] };
+  return { agents: SEED.ag.map(function (a) { return { mat: a[0], nom: a[1], mail: a[3], actif: !!a[2] }; }), adr: 1,
+    hist: SEED.hist.map(function (x) { return { date: x[0], mat: x[1], org: 'Tableau 2026' }; }), appels: [], num: 0,
+    par: { service: 'Police municipale - Service des ASVP', contact: '01 55 62 64 97 / 64 95', reponse: 'asvp@ville-neuillysurseine.fr' }, sauve: '', modif: '' };
+}
+function charger() { var s = null; if (HEB) { D = depart(); return; } try { s = localStorage.getItem(CLE); } catch (e) { STOCK = false; } D = s ? JSON.parse(s) : depart(); completer(); }
+/* Données d'une version antérieure : ajoute une seule fois les adresses manquantes. */
+function completer() { if (D.adr) return; SEED.ag.forEach(function (a) { if (!a[3]) return; var g = D.agents.filter(function (x) { return x.mat === a[0]; })[0]; if (!g) return; if (!g.mail) g.mail = a[3]; g.actif = true; if (g.mat === '08') g.nom = a[1]; }); D.adr = 1; garder(); }
+function garder() { D.modif = new Date().toISOString(); ecrire(); if (S.dir) { S.sale = true; clearTimeout(S.min); S.min = setTimeout(pousser, S.dir.gh ? 1500 : 500); } }
+function ecrire() { if (HEB) return; try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { STOCK = false; } }
+function agent(m) { return D.agents.filter(function (a) { return a.mat === m; })[0] || { mat: m, nom: 'Matricule ' + m }; }
+function actifs() { return D.agents.filter(function (a) { return a.actif; }).sort(function (a, b) { return a.nom < b.nom ? -1 : 1; }); }
+function leAppel() { return D.appels.filter(function (a) { return a.id === V.id; })[0]; }
+function oui(a, v) { return Object.keys(a.rep).filter(function (m) { return a.rep[m][v.id]; }); }
+function sansRep(a) { return actifs().filter(function (g) { return !a.rep[g.mat]; }); }
+
+function feries(y) {
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), k = (19 * a + b - Math.floor(b / 4) - g + 15) % 30;
+  var l = (32 + 2 * e + 2 * Math.floor(c / 4) - k - c % 4) % 7, m = Math.floor((a + 11 * k + 22 * l) / 451), z = k + l - 7 * m + 114, p = Date.UTC(y, Math.floor(z / 31) - 1, z % 31 + 1);
+  return ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'].map(function (x) { return y + '-' + x; }).concat([1, 39, 50].map(function (n) { return new Date(p + n * 864e5).toISOString().slice(0, 10); }));
+}
+function type(iso) { if (feries(+iso.slice(0, 4)).indexOf(iso) >= 0) return 'fer'; var j = d(iso).getUTCDay(); return j === 6 ? 'sam' : j === 0 ? 'dim' : 'fer'; }
+function compter(an, lignes) {
+  var c = {}; D.agents.forEach(function (a) { c[a.mat] = { sam: 0, dim: 0, fer: 0, total: 0, der: '' }; });
+  lignes.forEach(function (x) { var o = c[x.mat] || (c[x.mat] = { sam: 0, dim: 0, fer: 0, total: 0, der: '' }); if (x.date > o.der) o.der = x.date; if (+x.date.slice(0, 4) === +an) { o[type(x.date)]++; o.total++; } });
+  return c;
+}
+function chev(a, b) { return a.date === b.date && a.debut < b.fin && b.debut < a.fin; }
+/* Ordre d'équité, vacation par vacation : moins de vacations dans l'année, puis la plus ancienne, puis le tirage au sort. */
+function classer(a) {
+  var base = D.hist.filter(function (x) { return x.org !== a.id; }), pris = [];
+  return a.vacs.map(function (v) {
+    var c = compter(v.date.slice(0, 4), base.concat(pris.map(function (p) { return { date: p.v.date, mat: p.mat }; })));
+    var l = oui(a, v).map(function (m) { var o = c[m] || { sam: 0, dim: 0, fer: 0, total: 0, der: '' }; return { mat: m, nom: agent(m).nom, sam: o.sam, dim: o.dim, fer: o.fer, total: o.total, der: o.der, tir: (a.tir[v.id] || {})[m] || 0, occ: pris.some(function (p) { return p.mat === m && chev(p.v, v); }) }; })
+      .sort(function (x, y) { return x.total - y.total || (x.der < y.der ? -1 : x.der > y.der ? 1 : 0) || x.tir - y.tir || (x.nom < y.nom ? -1 : 1); });
+    var reste = v.places, ch = a.choix[v.id];
+    l.forEach(function (q) { q.prop = !q.occ && reste > 0; if (q.prop) reste--; q.ex = l.some(function (r) { return r !== q && r.total === q.total && r.der === q.der; }); q.choisi = ch ? ch.indexOf(q.mat) >= 0 : q.prop; if (q.choisi) pris.push({ mat: q.mat, v: v }); });
+    return { v: v, l: l };
+  });
+}
+function hasard(n) { if (window.crypto && crypto.getRandomValues) { var b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; } return Math.floor(Math.random() * n); }
+function tirer(a) { a.vacs.forEach(function (v) { var t = a.tir[v.id] || (a.tir[v.id] = {}), vus = {}; Object.keys(t).forEach(function (m) { vus[t[m]] = 1; }); oui(a, v).forEach(function (m) { if (t[m]) return; var n; do { n = 1000 + hasard(9000); } while (vus[n]); vus[n] = 1; t[m] = n; }); }); }
+
+/* ---------- Dossier partagé entre encadrants ----------
+   Le dossier contient donnees-renforts.json (encadrants) et Compteurs renforts.xlsx (agents, en lecture).
+   Avant chaque écriture, le fichier est relu : si un collègue l'a modifié entre-temps, sa version est gardée. */
+var S = { dir: null, attente: null, base: '', sale: false, occ: false, min: 0, xl: '', etat: '', conflit: false }, FD = 'donnees-renforts.json', FX = 'Compteurs renforts.xlsx';
+var MOI = ''; try { MOI = localStorage.getItem(CLE + '-moi') || ''; } catch (e) { }
+function base(mode, val) {
+  return new Promise(function (ok) {
+    try {
+      var q = indexedDB.open('renforts', 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore('x'); };
+      q.onerror = function () { ok(null); };
+      q.onsuccess = function () { try { var s = q.result.transaction('x', mode === 'lire' ? 'readonly' : 'readwrite').objectStore('x'), z = mode === 'lire' ? s.get('dir') : mode === 'effacer' ? s.delete('dir') : s.put(val, 'dir'); z.onsuccess = function () { ok(z.result || null); }; z.onerror = function () { ok(null); }; } catch (e) { ok(null); } };
+    } catch (e) { ok(null); }
+  });
+}
+async function lireDistant() {
+  if (S.dir.gh) return ghDonnees();
+  var f; try { f = await S.dir.getFileHandle(FD); } catch (e) { if (e.name === 'NotFoundError') return null; throw e; }
+  var x = JSON.parse(await (await f.getFile()).text());
+  if (!x.agents || !x.hist || !x.appels || !x.par) throw new Error('fichier illisible'); return x;
+}
+async function poser(nom, contenu) { var f = await S.dir.getFileHandle(nom, { create: true }), w = await f.createWritable(); await w.write(contenu); await w.close(); }
+function adopter(x) { D = x; S.base = x.rev; completer(); ecrire(); if (V.v === 'detail' && !leAppel()) V.v = 'appels'; }
+async function pousser() {
+  if (!S.dir) return; if (S.occ) { clearTimeout(S.min); S.min = setTimeout(pousser, 400); return; }
+  S.occ = true; var msg = null;
+  try {
+    var x = await lireDistant();
+    if (x && x.rev !== S.base) { S.sale = false; adopter(x); msg = [(x.qui || 'Un collègue') + ' a modifié les données entre-temps. Sa version est affichée et votre dernière action n\'a pas été enregistrée : refaites-la.', 'al']; }
+    else {
+      S.sale = false; D.rev = Date.now().toString(36) + hasard(1e9).toString(36); D.qui = MOI || 'Encadrant non nommé'; D.quand = maint(); var rv = D.rev;
+      var txt = JSON.stringify(D); if (S.dir.gh) { var av = G.vu; await ghPoser('donnees.enc', txt, G.codeE); if (av) (G.anciens = G.anciens || []).push(av); G.vu = G.sha['donnees.enc']; G.txt = txt; } else await poser(FD, txt); S.base = rv; ecrire(); S.etat = '';
+      await poserCompteurs();
+    }
+  } catch (e) { S.sale = true; if (S.dir && S.dir.gh) { if (e.st === 409 || e.st === 422) setTimeout(pousser, 300); else S.etat = ghErreur(e) + ' Vos dernières modifications ne sont pas encore envoyées, ne fermez pas la page.'; } else S.etat = 'Le dossier partagé n\'est pas joignable : vos dernières modifications n\'y sont pas encore. Nouvel essai automatique.'; }
+  S.occ = false; if (msg) dire(msg[0], msg[1]); else bandeau();
+}
+async function poserCompteurs() {
+  if (S.dir.gh) { try { await ghRelireAcces(); var a = JSON.stringify(pourAgents()); if (a === S.xl) return; await ghPoser('compteurs.enc', a, G.codeA); S.xl = a; } catch (e) { if (e.st !== 409 && e.st !== 422) S.etat = ghErreur(e); } return; }
+  var k = JSON.stringify(feuilles()); if (k === S.xl) return;
+  try { await poser(FX, classeur()); S.xl = k; } catch (e) { S.etat = 'Le fichier « ' + FX + ' » n\'a pas pu être mis à jour, sans doute parce qu\'il est ouvert dans Excel. Fermez-le : nouvel essai automatique.'; }
+}
+async function veiller() {
+  if (!S.dir || S.occ) return; if (S.sale) return pousser();
+  S.occ = true; var neuf = null;
+  try {
+    var x = await lireDistant(); S.etat = ''; if (x && x.rev !== S.base && !S.sale) { adopter(x); neuf = x; }
+    S.conflit = false; if (!S.dir.gh) for await (var f of S.dir.values()) if (/^donnees-renforts.+\.json$/i.test(f.name)) S.conflit = true;
+    await poserCompteurs();
+  } catch (e) { S.etat = S.dir && S.dir.gh ? ghErreur(e) : 'Le dossier partagé n\'est pas joignable pour le moment.'; }
+  S.occ = false; if (neuf) dire('Données mises à jour par ' + (neuf.qui || 'un collègue') + '.'); else bandeau();
+}
+async function relier(dir) {
+  S.dir = dir; S.attente = null; var x;
+  try { x = await lireDistant(); } catch (e) { S.dir = null; return dire('Le fichier de données de ce dossier est illisible. Vérifiez que la synchronisation est terminée, puis réessayez.', 'er'); }
+  await base('garder', dir);
+  if (x) {
+    if (D.appels.length && D.rev !== x.rev && !D.rev) telecharger('Sauvegarde avant partage ' + maint().slice(0, 10) + '.json', JSON.stringify(D), 'application/json');
+    adopter(x); dire('Dossier partagé relié. Vous travaillez sur les données communes.'); veiller();
+  } else { S.base = ''; garder(); dire('Dossier partagé relié. Vos données y sont copiées, vos collègues peuvent relier le même dossier.'); }
+}
+function bandeau() {
+  var b = $('partage'); if (!b) return;
+  b.innerHTML = (S.etat ? '<p class="avis er">' + h(S.etat) + '</p>' : '') + (S.conflit ? '<p class="avis er">Le dossier contient une copie en double du fichier de données : deux encadrants ont enregistré au même moment. Vérifiez le dernier appel, puis supprimez la copie dont le nom est plus long que « ' + FD + ' ».</p>' : '');
+  $('lien').textContent = S.dir ? 'Données partagées' + (D.qui && D.quand ? ' · dernière modification par ' + D.qui + ', le ' + court(D.quand) + ' à ' + heure(D.quand.slice(11, 16)) : '') : 'Données sur ce PC seulement';
+}
+
+/* ---------- GitHub ----------
+   Branche « donnees » : acces.enc et donnees.enc (code encadrants), compteurs.enc (code agents). Rien n'y est en clair. */
+/* ---------- Chiffrement : le code sert à fabriquer la clé (PBKDF2), les données sont chiffrées en AES-256-GCM ---------- */
+var ITER = 310000;
+function b64(u) { var s = '', i; for (i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
+function de64(s) { return Uint8Array.from(atob(s.replace(/\s/g, '')), function (c) { return c.charCodeAt(0); }); }
+function codeNet(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function nouveauCode() { var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = ''; while (r.length < 20) { var o = crypto.getRandomValues(new Uint8Array(1))[0]; if (o < 248) r += a[o % 31]; } return r.match(/.{4}/g).join('-'); }
+async function cle(code, sel) { var k = await crypto.subtle.importKey('raw', new TextEncoder().encode(codeNet(code)), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sel, iterations: ITER }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function chiffrer(txt, code) { var s = crypto.getRandomValues(new Uint8Array(16)), v = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: v }, await cle(code, s), new TextEncoder().encode(txt)); return JSON.stringify({ v: 1, s: b64(s), i: b64(v), d: b64(new Uint8Array(c)) }); }
+async function dechiffrer(t, code) { var o = JSON.parse(t); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: de64(o.i) }, await cle(code, de64(o.s)), de64(o.d))); }
+var BR = 'donnees';
+/* Lecture publique (contenu chiffré) : serveur de fichiers de GitHub, puis API en secours. */
+async function lirePublic(p, r, nom) {
+  try { var x = await fetch('https://raw.githubusercontent.com/' + p + '/' + r + '/' + BR + '/' + nom, { cache: 'no-store' }); if (x.ok) return await x.text(); } catch (e) { }
+  var y = await fetch('https://api.github.com/repos/' + p + '/' + r + '/contents/' + nom + '?ref=' + BR, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+  if (y.status === 404) throw new Error('ABSENT'); if (!y.ok) throw new Error('RESEAU');
+  return new TextDecoder().decode(de64((await y.json()).content));
+}
+
+var HEB = true, G = null, CG = CLE + '-github';
+function ghConf(x) { try { if (x === undefined) return JSON.parse(localStorage.getItem(CG) || sessionStorage.getItem(CG) || 'null'); localStorage.removeItem(CG); sessionStorage.removeItem(CG); if (x) (x.retenir ? localStorage : sessionStorage).setItem(CG, JSON.stringify(x)); } catch (e) { } return null; }
+function ghSite() { return 'https://' + G.p.toLowerCase() + '.github.io/' + G.r + '/'; }
+function lienAgents() { return G ? ghSite() + '#' + G.codeA : D.par.lien || ''; }
+async function api(m, u, corps) {
+  var x = await fetch('https://api.github.com/repos/' + G.p + '/' + G.r + u, { method: m, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + G.jeton }, body: corps ? JSON.stringify(corps) : undefined });
+  if (x.ok) return x.json(); var e = new Error('GitHub ' + x.status); e.st = x.status; throw e;
+}
+async function ghLire(nom) {
+  try { var x = await api('GET', '/contents/' + nom + '?ref=' + BR); } catch (e) { if (e.st === 404) { G.sha[nom] = null; return null; } throw e; }
+  G.sha[nom] = x.sha; return x;
+}
+async function ghPoser(nom, txt, code, bis) {
+  if (G.sha[nom] === undefined) await ghLire(nom);
+  var c = { message: 'Mise à jour', branch: BR, content: b64(new TextEncoder().encode(await chiffrer(txt, code))) }; if (G.sha[nom]) c.sha = G.sha[nom];
+  try { G.sha[nom] = (await api('PUT', '/contents/' + nom, c)).content.sha; } catch (e) { delete G.sha[nom]; if ((e.st === 409 || e.st === 422) && nom !== 'donnees.enc' && !bis) return ghPoser(nom, txt, code, true); throw e; }
+}
+/* Un collègue a changé le lien des agents ou le jeton : on reprend les nouveaux. */
+async function ghRelireAcces() {
+  if (D.vAcc === G.vAcc) return; var x = await ghLire('acces.enc'), a = JSON.parse(await dechiffrer(new TextDecoder().decode(de64(x.content)), G.codeE));
+  G.jeton = a.jeton; G.codeA = a.codeA; G.vAcc = D.vAcc; S.xl = '';
+}
+function ghAccesChange() { return ghAcces().then(function () { D.vAcc = G.vAcc = nouveauCode(); S.xl = ''; garder(); }); }
+async function ghDonnees() {
+  var x = await ghLire('donnees.enc'); if (!x) return null;
+  /* GitHub peut renvoyer un court instant une version que nous venons de remplacer : on l'ignore. */
+  if (G.vu !== x.sha && G.anciens && G.anciens.indexOf(x.sha) >= 0) { G.sha['donnees.enc'] = G.vu; return JSON.parse(G.txt); }
+  if (G.vu !== x.sha) { G.txt = await dechiffrer(new TextDecoder().decode(de64(x.content)), G.codeE); G.vu = x.sha; }
+  return JSON.parse(G.txt);
+}
+function pourAgents() {
+  var ans = {}; ans[new Date().getFullYear()] = 1; D.hist.forEach(function (x) { ans[x.date.slice(0, 4)] = 1; });
+  var o = { service: D.par.service, contact: D.par.contact, reponse: D.par.reponse, compteurs: {}, resultats: [], ouverts: [] };
+  Object.keys(ans).forEach(function (y) { var c = compter(y, D.hist); o.compteurs[y] = trie(c).map(function (a) { var q = c[a.mat]; return [a.nom, q.total, q.sam, q.dim, q.fer]; }); });
+  D.appels.slice().reverse().forEach(function (a) {
+    if (a.statut === 'OUVERT') o.ouverts.push({ id: a.id, titre: a.titre, limite: a.limite, message: a.message, vacs: a.vacs });
+    if (a.statut === 'PUBLIE' && o.resultats.length < 15) o.resultats.push({ titre: a.titre, vacs: a.vacs.map(function (v) { return { date: v.date, debut: v.debut, fin: v.fin, libelle: v.libelle, places: v.places, nb: oui(a, v).length, noms: a.choix[v.id].map(function (m) { return agent(m).nom; }).sort(), com: a.com[v.id] || '' }; }) });
+  });
+  return o;
+}
+function ghErreur(e) { return e.st === 401 ? 'Le jeton GitHub n\'est pas valide, a expiré ou vient d\'être remplacé. Rechargez la page ; si cela continue, il faut un nouveau jeton.' : e.st === 403 ? 'Le jeton GitHub n\'a pas le droit d\'écrire dans ce dépôt (autorisation « Contents : Read and write »).' : e.st === 404 ? 'Compte ou dépôt introuvable, ou jeton sans accès à ce dépôt.' : e.name === 'OperationError' ? 'Code encadrants incorrect.' : e.message === 'ABSENT' ? 'Ce dépôt n\'est pas encore relié : le premier encadrant doit d\'abord faire la mise en service.' : e.message === 'NOUV' ? 'Ce dépôt est déjà en service : utilisez le code encadrants.' : 'GitHub n\'est pas joignable depuis ce poste. Le réseau de la mairie le bloque peut-être.'; }
+/* Première mise en service : crée la branche, les deux codes et les fichiers chiffrés. */
+async function ghCreer(p, rr, jeton) {
+  G = { p: p, r: rr, jeton: jeton, sha: {}, codeE: nouveauCode(), codeA: nouveauCode() };
+  try {
+    var info = await api('GET', ''), ref = null;
+    try { ref = await api('GET', '/git/ref/heads/' + BR); } catch (e) { if (e.st !== 404) throw e; }
+    if (!ref) await api('POST', '/git/refs', { ref: 'refs/heads/' + BR, sha: (await api('GET', '/git/ref/heads/' + info.default_branch)).object.sha });
+    if (await ghLire('acces.enc')) throw new Error('NOUV');
+    await ghAcces(); S.base = ''; ghActif(true); garder(); G.neuf = true; dire('Dépôt en service. Notez le code encadrants ci-dessous et gardez-le en lieu sûr.');
+  } catch (e) { G = null; S.dir = null; dire(e.st === 409 ? 'Le dépôt est vide : déposez-y d\'abord les deux pages.' : ghErreur(e), 'er'); }
+}
+function ghAcces() { return ghPoser('acces.enc', JSON.stringify({ jeton: G.jeton, codeA: G.codeA }), G.codeE); }
+function ghActif(retenir) { S.dir = { gh: true, name: G.p + '/' + G.r }; S.xl = ''; ghConf({ p: G.p, r: G.r, code: G.codeE, retenir: retenir }); }
+async function ghEntrer(p, rr, code, retenir) {
+  try {
+    var a = JSON.parse(await dechiffrer(await lirePublic(p, rr, 'acces.enc'), code));
+    G = { p: p, r: rr, jeton: a.jeton, codeA: a.codeA, codeE: code, sha: {} };
+    var x, perime = false;
+    /* Jeton expiré : on lit quand même les données par l'accès public, pour pouvoir saisir un nouveau jeton. */
+    try { x = await ghDonnees(); } catch (e) { if (e.st !== 401) throw e; perime = true; x = JSON.parse(await dechiffrer(await lirePublic(p, rr, 'donnees.enc'), code)); }
+    if (!HEB && D.appels.length && !D.rev && x) telecharger('Sauvegarde avant partage ' + maint().slice(0, 10) + '.json', JSON.stringify(D), 'application/json');
+    ghActif(retenir); S.attente = null; if (x) adopter(x); else { S.base = ''; garder(); }
+    if (perime) { V.v = 'partage'; S.etat = 'Le jeton GitHub a expiré : vous pouvez consulter, mais rien ne s\'enregistre.'; return dire('Collez un nouveau jeton dans « Changer les codes ou le jeton », ci-dessous.', 'al'); }
+    dire('Vous travaillez sur les données communes.');
+  } catch (e) { G = null; S.dir = null; S.attente = { gh: true, p: p, r: rr }; dire(ghErreur(e), 'er'); }
+}
+function ghPorte() {
+  return '<div class="bloc"><h1>Espace encadrants</h1><form id="fg">' + (HEB ? '' : '<p>Dépôt : ' + h(S.attente.p + '/' + S.attente.r) + '</p>') + '<label>Code encadrants<input id="gc" type="password" required autocomplete="off" style="max-width:380px"></label><label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:400"><input type="checkbox" id="gr">Retenir sur ce PC (pas sur un poste partagé)</label><div class="actions"><button class="fort">Entrer</button>' + (HEB ? '' : '<button type="button" class="nu" data-a="debrancher" data-sur="Travailler seul sur ce PC ?">Ne plus utiliser GitHub</button>') + '</div></form></div>';
+}
+function ghPartage() {
+  if (G) return '<div class="bloc"><h3>Partage par GitHub</h3><p>Relié à ' + h(S.dir.name) + '. Les données y sont chiffrées ; vos collègues les reçoivent en quelques secondes.</p>' +
+    '<h3 style="margin-top:20px">Pour les encadrants</h3><p>Page : <b>' + h(ghSite()) + 'encadrement.html</b><br>Code : <b>' + h(G.codeE) + '</b></p><p class="doux">Transmettez le code de vive voix ou dans un message séparé. Il donne tous les droits, et GitHub ne peut pas le retrouver si vous le perdez.</p>' +
+    '<h3 style="margin-top:20px">Pour les agents</h3><p>Le lien du service est ajouté à chaque message. Il ouvre directement les compteurs, sans code à taper.</p><div class="actions"><button class="fort" data-a="lienA">Copier le lien des agents</button></div>' +
+    '<details style="margin-top:14px"><summary>Changer les codes ou le jeton</summary><p>À faire au départ d\'un encadrant ou d\'un agent. Au départ d\'un encadrant, créez aussi un nouveau jeton dans GitHub et supprimez l\'ancien.</p><div class="actions"><button data-a="chgA" data-sur="L\'ancien lien ne marchera plus ?">Nouveau lien agents</button><button data-a="chgE" data-sur="Tous devront saisir le nouveau code ?">Nouveau code encadrants</button></div><label style="margin-top:14px">Nouveau jeton GitHub<input id="gj2" type="password" autocomplete="off"></label><div class="actions"><button data-a="chgJ">Remplacer le jeton</button></div></details>' +
+    '<div class="actions"><button data-a="debrancher" data-sur="Confirmer la déconnexion ?">Se déconnecter</button></div></div>';
+  if (S.dir) return '';
+  return '<div class="bloc"><h3>Partage par GitHub</h3><p>Les données sont chiffrées sur votre PC avant l\'envoi : sur GitHub, elles sont illisibles sans le code.</p><div class="grille"><label>Compte GitHub<input id="gp" autocomplete="off"></label><label>Nom du dépôt<input id="gd" autocomplete="off"></label></div>' +
+    '<label style="margin-top:14px">Première mise en service : jeton GitHub<input id="gj" type="password" autocomplete="off" placeholder="github_pat_..."></label><div class="actions"><button class="fort" data-a="ghCreer">Mettre en service avec mes données</button></div><label style="margin-top:20px">Dépôt déjà en service : code encadrants<input id="gc2" type="password" autocomplete="off"></label><div class="actions"><button data-a="ghEntrer">Se connecter</button></div></div>';
+}
+
+/* ---------- Fichier Excel des compteurs, pour les agents ---------- */
+function feuilles() {
+  var ans = {}; ans[new Date().getFullYear()] = 1; D.hist.forEach(function (x) { ans[x.date.slice(0, 4)] = 1; });
+  var l = Object.keys(ans).sort().reverse().map(function (y) { var c = compter(y, D.hist); return { nom: 'Compteurs ' + y, titre: 'Vacations supplémentaires ' + y, tete: ['Agent', 'Total', 'Samedis', 'Dimanches', 'Fériés', 'Dernière vacation'], larg: [34, 10, 11, 12, 10, 20], lignes: trie(c).map(function (a) { var o = c[a.mat]; return [a.nom, o.total, o.sam, o.dim, o.fer, o.der ? court(o.der) : 'aucune']; }) }; });
+  var res = []; D.appels.forEach(function (a) { if (a.statut === 'PUBLIE') a.vacs.forEach(function (v) { res.push([v.date, long(v.date), heure(v.debut) + ' - ' + heure(v.fin), v.libelle || a.titre, a.choix[v.id].map(function (m) { return agent(m).nom; }).join(', ') || 'aucun agent', oui(a, v).length, v.places, a.com[v.id] || '']); }); });
+  res.sort(function (x, y) { return x[0] < y[0] ? 1 : -1; });
+  l.splice(1, 0, { nom: 'Agents retenus', titre: 'Agents retenus pour les renforts', tete: ['Date', 'Horaires', 'Motif', 'Agents retenus', 'Volontaires', 'Places', 'Précision'], larg: [28, 16, 28, 48, 13, 9, 44], lignes: res.map(function (x) { return x.slice(1); }) });
+  return l;
+}
+function classeur() {
+  var fs = feuilles(), x = function (s) { return h(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }, E = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', N = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', O = 'http://schemas.openxmlformats.org/', z = [];
+  var cel = function (v, c, l, s) { var ref = String.fromCharCode(65 + c) + l; return typeof v === 'number' ? '<c r="' + ref + '" s="' + (s || 4) + '"><v>' + v + '</v></c>' : '<c r="' + ref + '" s="' + (s || 3) + '" t="inlineStr"><is><t xml:space="preserve">' + x(v) + '</t></is></c>'; };
+  z.push(['[Content_Types].xml', E + '<Types xmlns="' + O + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + fs.map(function (f, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>']);
+  z.push(['_rels/.rels', E + '<Relationships xmlns="' + O + 'package/2006/relationships"><Relationship Id="rId1" Type="' + O + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+  z.push(['xl/workbook.xml', E + '<workbook ' + N + ' xmlns:r="' + O + 'officeDocument/2006/relationships"><sheets>' + fs.map(function (f, i) { return '<sheet name="' + x(f.nom) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets></workbook>']);
+  z.push(['xl/_rels/workbook.xml.rels', E + '<Relationships xmlns="' + O + 'package/2006/relationships">' + fs.map(function (f, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + O + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') + '<Relationship Id="rId99" Type="' + O + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>']);
+  var fo = function (p) { return '<font>' + p + '<name val="Arial"/></font>'; }, xf = function (f, fi, b, al) { return '<xf numFmtId="0" fontId="' + f + '" fillId="' + fi + '" borderId="' + b + '" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" ' + al + '/></xf>'; };
+  z.push(['xl/styles.xml', E + '<styleSheet ' + N + '><fonts count="4">' + fo('<sz val="11"/>') + fo('<b/><sz val="15"/><color rgb="FF0B1F3F"/>') + fo('<b/><sz val="11"/><color rgb="FFFFFFFF"/>') + fo('<sz val="10"/><color rgb="FF566274"/>') + '</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B1F3F"/></patternFill></fill></fills><borders count="2"><border/><border><left/><right/><top/><bottom style="thin"><color rgb="FFCDD5DF"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6">' + xf(0, 0, 0, '') + xf(1, 0, 0, '') + xf(2, 2, 0, 'wrapText="1"') + xf(0, 0, 1, 'wrapText="1"') + xf(0, 0, 1, 'horizontal="center"') + xf(3, 0, 0, '') + '</cellXfs></styleSheet>']);
+  fs.forEach(function (f, i) {
+    var m = String.fromCharCode(64 + f.tete.length), n = f.lignes.length;
+    z.push(['xl/worksheets/sheet' + (i + 1) + '.xml', E + '<worksheet ' + N + '><sheetViews><sheetView showGridLines="0" workbookViewId="0"' + (i ? '' : ' tabSelected="1"') + '><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + f.larg.map(function (w, c) { return '<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData><row r="1" ht="24" customHeight="1">' + cel(f.titre, 0, 1, 1) + '</row><row r="2">' + cel(D.par.service + ' - mis à jour le ' + court(maint()) + '. Le choix final des agents appartient à la direction.', 0, 2, 5) + '</row><row r="4" ht="22" customHeight="1">' + f.tete.map(function (v, c) { return cel(v, c, 4, 2); }).join('') + '</row>' +
+      (n ? f.lignes.map(function (l, k) { return '<row r="' + (k + 5) + '">' + l.map(function (v, c) { return cel(v, c, k + 5); }).join('') + '</row>'; }).join('') : '<row r="5">' + cel('Aucun résultat publié pour le moment', 0, 5) + '</row>') + '</sheetData>' + (n ? '<autoFilter ref="A4:' + m + (n + 4) + '"/>' : '') + '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="' + (f.tete.length > 6 ? 'landscape' : 'portrait') + '"/></worksheet>']);
+  });
+  return zip(z);
+}
+function zip(l) {
+  var T = [], n, k, c; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+  var enc = new TextEncoder(), parts = [], dir = [], pos = 0, x = new Date(), dt = ((x.getFullYear() - 1980) << 9) | ((x.getMonth() + 1) << 5) | x.getDate(), hr = (x.getHours() << 11) | (x.getMinutes() << 5);
+  var oct = function (a) { var b = []; a.forEach(function (p) { for (var i = 0; i < p[1]; i++) b.push((p[0] >>> (8 * i)) & 255); }); return new Uint8Array(b); };
+  l.forEach(function (f) {
+    var nom = enc.encode(f[0]), d = enc.encode(f[1]), r = 0xFFFFFFFF; for (var i = 0; i < d.length; i++) r = T[(r ^ d[i]) & 255] ^ (r >>> 8); r = (r ^ 0xFFFFFFFF) >>> 0;
+    var com = [[20, 2], [0x800, 2], [0, 2], [hr, 2], [dt, 2], [r, 4], [d.length, 4], [d.length, 4], [nom.length, 2], [0, 2]];
+    parts.push(oct([[0x04034b50, 4]].concat(com)), nom, d); dir.push(oct([[0x02014b50, 4], [20, 2]].concat(com, [[0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]])), nom); pos += 30 + nom.length + d.length;
+  });
+  var t = dir.reduce(function (s, b) { return s + b.length; }, 0);
+  return new Blob(parts.concat(dir, [oct([[0x06054b50, 4], [0, 2], [0, 2], [l.length, 2], [l.length, 2], [t, 4], [pos, 4], [0, 2]])]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+/* ---------- Messages Outlook ---------- */
+var P = 'style="margin:0 0 12px;font-family:Arial,sans-serif;font-size:11pt"';
+function mailto(objet, corps) { return 'mailto:' + D.par.reponse + '?subject=' + encodeURIComponent(objet) + '&body=' + encodeURIComponent(corps); }
+function bouton(url, txt, clair) {
+  return '<table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px"><tr><td bgcolor="' + (clair ? '#E3E9F1' : '#0B1F3F') + '" style="background:' + (clair ? '#E3E9F1' : '#0B1F3F') + ';padding:11px 18px"><a href="' + h(url) + '" style="font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;text-decoration:none;color:' + (clair ? '#0B1F3F' : '#FFFFFF') + '"><span style="color:' + (clair ? '#0B1F3F' : '#FFFFFF') + '">' + h(txt) + '</span></a></td></tr></table>';
+}
+function boutonCompteurs() { var l = lienAgents(); return /^https:\/\//i.test(l) ? bouton(l, 'Voir les compteurs et les agents retenus', true) : ''; }
+function pied() { return '<p ' + P + '><br>' + h(D.par.service) + '<br>' + h(D.par.contact) + '</p>'; }
+function corpsAppel(a, rappel) {
+  var fin = "\r\n\r\nMerci de ne pas modifier l'objet de ce message.";
+  var x = '<p ' + P + '>Bonjour,</p><p ' + P + '>' + (rappel ? "Sauf erreur, vous n'avez pas encore répondu à cet appel. " : '') + 'Le service recherche des volontaires pour les renforts suivants :</p><ul style="font-family:Arial,sans-serif;font-size:11pt">' +
+    a.vacs.map(function (v) { return '<li>' + h(creneau(v)) + ' : ' + pl(v.places, 'agent') + '</li>'; }).join('') + '</ul>';
+  if (a.message) x += '<p ' + P + '>' + h(a.message).replace(/\n/g, '<br>') + '</p>';
+  x += '<p ' + P + '><b>Pour répondre, cliquez sur votre choix puis sur Envoyer</b>, avant le ' + h(long(a.limite)) + ', depuis votre messagerie professionnelle :</p>';
+  if (a.vacs.length > 1) x += bouton(mailto('RENFORT ' + a.id + ' TOUT OUI', 'Je suis volontaire pour toutes les dates proposées.' + fin), 'Volontaire pour toutes les dates');
+  a.vacs.forEach(function (v) { x += bouton(mailto('RENFORT ' + a.id + ' ' + v.id + ' OUI', 'Je suis volontaire : ' + creneau(v) + '.' + fin), 'Volontaire ' + (a.vacs.length > 1 ? 'seulement ' : '') + 'le ' + creneau(v)); });
+  x += bouton(mailto('RENFORT ' + a.id + ' NON', 'Je ne suis pas disponible pour cet appel.' + fin), 'Je ne suis pas disponible', true);
+  if (a.vacs.length > 2) x += '<p ' + P + '>Pour plusieurs dates, envoyez une réponse par date.</p>';
+  x += '<p ' + P + '><br>Compteurs du service, consultables par tous :</p>' + (boutonCompteurs() || tabCompteurs(a.vacs[0].date.slice(0, 4)) + '<br>');
+  return x + '<p ' + P + '>Se porter volontaire ne vaut pas désignation : le nom des agents retenus sera communiqué à tous après la clôture. Le choix final appartient à la direction.</p>' + pied();
+}
+function tabCompteurs(an) {
+  var c = compter(an, D.hist), td = 'style="border:1px solid #98A5B6;padding:4px 9px;font-family:Arial,sans-serif;font-size:10pt"';
+  return '<table cellspacing="0" style="border-collapse:collapse"><tr>' + ['Agent', 'Total', 'Samedis', 'Dimanches', 'Fériés'].map(function (t) { return '<td bgcolor="#0B1F3F" ' + td + '><b style="color:#FFFFFF">' + t + '</b></td>'; }).join('') + '</tr>' +
+    trie(c).map(function (g) { var o = c[g.mat]; return '<tr><td ' + td + '>' + h(g.nom) + '</td>' + [o.total, o.sam, o.dim, o.fer].map(function (n) { return '<td align="center" ' + td + '>' + n + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+}
+function trie(c) { return actifs().sort(function (x, y) { return c[x.mat].total - c[y.mat].total || (x.nom < y.nom ? -1 : 1); }); }
+function corpsResultat(a) {
+  var ans = {}; a.vacs.forEach(function (v) { ans[v.date.slice(0, 4)] = 1; });
+  return '<p ' + P + '>Bonjour,</p><p ' + P + '>Merci aux agents qui se sont portés volontaires. ' + (a.modifie ? 'Le résultat a été modifié, voici la liste à jour' : 'Voici les agents retenus') + ' :</p><ul style="font-family:Arial,sans-serif;font-size:11pt">' +
+    a.vacs.map(function (v) { return '<li>' + h(creneau(v)) + ' : <b>' + (a.choix[v.id].map(function (m) { return h(agent(m).nom); }).join(', ') || 'aucun agent') + '</b> (' + pl(oui(a, v).length, 'volontaire') + ' pour ' + pl(v.places, 'place') + ')' + (a.com[v.id] ? '<br>' + h(a.com[v.id]) : '') + '</li>'; }).join('') + '</ul>' +
+    Object.keys(ans).map(function (y) { return '<p ' + P + '>Vacations supplémentaires de ' + y + ', à jour de ce résultat :</p>' + tabCompteurs(y); }).join('<br>') + (boutonCompteurs() ? '<br>' + boutonCompteurs() : '') +
+    '<p ' + P + '><br>Les volontaires sont classés selon le nombre de vacations dans l\'année, puis la date de la dernière vacation, puis un tirage au sort. Ce classement est indicatif : le choix final appartient à la direction.</p>' + pied();
+}
+function copier(html, texte) {
+  var ok = false; function f(e) { e.preventDefault(); e.clipboardData.setData('text/plain', texte); if (html) e.clipboardData.setData('text/html', html); ok = true; }
+  document.addEventListener('copy', f); try { document.execCommand('copy'); } catch (e) { } document.removeEventListener('copy', f); return ok;
+}
+function texteDe(x) { var e = document.createElement('div'); e.innerHTML = x.replace(/<\/(p|li|tr|table)>/g, '$&\n').replace(/<\/td>/g, '$& '); return e.textContent; }
+
+/* ---------- Lecture des réponses ---------- */
+function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); }
+function mots(s) { return norm(s).split(/[^A-Z0-9]+/).filter(Boolean); }
+function reconnaitre(t, tous) {
+  var bas = t.toLowerCase(), r = D.agents.filter(function (a) { return (tous || a.actif) && a.mail && (' ' + bas + ' ').split(/[\s<>;,"()\[\]:]+/).indexOf(a.mail.toLowerCase()) >= 0; });
+  if (r.length === 1) return r[0]; if (r.length > 1) return null;
+  var w = mots(t), best = 0, l = [];
+  (tous ? D.agents : actifs()).forEach(function (a) {
+    var fam = a.nom.split(/[\s-]+/).filter(function (x) { return x === x.toUpperCase(); }), nf = mots(fam.join(' ')).filter(function (x) { return w.indexOf(x) >= 0; }).length;
+    if (!nf) return; var s = mots(a.nom).filter(function (x) { return w.indexOf(x) >= 0; }).length;
+    if (s > best) { best = s; l = [a]; } else if (s === best) l.push(a);
+  });
+  return l.length === 1 ? l[0] : null;
+}
+var CODE = /RENFORT\s+(A\d{4}-\d{3})\s+(V\d+\s+OUI|TOUT\s+OUI|NON)/i;
+function lireReponses(a, t) {
+  var l = t.split(/\r?\n/), res = {}, inconnus = [], autres = 0, ech = {};
+  l.forEach(function (x, i) {
+    var m = x.match(CODE); if (!m) return;
+    if (m[1].toUpperCase() !== a.id) { autres++; return; }
+    /* L'expéditeur n'est cherché hors de la ligne que si celle-ci ne contient rien d'autre que l'objet, et jamais au-delà d'une autre réponse. */
+    var reste = x.replace(CODE, ' '), g = reconnaitre(reste), k;
+    if (!g && /^\s*(objet|sujet|subject)\s*:\s*$/i.test(reste)) {
+      for (k = i - 1; k >= 0 && k >= i - 6 && !CODE.test(l[k]); k--) if (/^\s*(de|from)\s*:/i.test(l[k])) { g = reconnaitre(l[k]); break; }
+    } else if (!g && !reste.trim()) {
+      for (k = i + 1; l[k] !== undefined && k <= i + 3 && !CODE.test(l[k]); k++) if (l[k].trim()) { g = reconnaitre(l[k]); break; }
+    }
+    if (!g) { inconnus.push(x.trim().slice(0, 120)); return; }
+    var o = res[g.mat] || (res[g.mat] = { non: false, v: {} }), c = m[2].toUpperCase().split(/\s+/)[0];
+    if (c === 'NON') o.non = true; else if (c === 'TOUT') a.vacs.forEach(function (v) { o.v[v.id] = true; }); else if (a.vacs.some(function (v) { return v.id === c; })) o.v[c] = true; else ech[c] = 1;
+  });
+  var n = 0, contra = [];
+  Object.keys(res).forEach(function (m) { var o = res[m], some = Object.keys(o.v).length; if (o.non && some) { contra.push(agent(m).nom); return; } if (!o.non && !some) return; a.rep[m] = o.non ? {} : Object.assign({}, a.rep[m], o.v); n++; });
+  return { n: n, inconnus: inconnus, contra: contra, autres: autres };
+}
+function bilanLecture(a, t) {
+  var r = lireReponses(a, t); if (a.statut !== 'OUVERT') tirer(a); garder();
+  var s = pl(r.n, 'agent') + ' enregistré' + (r.n > 1 ? 's' : '') + '.'; 
+  if (r.contra.length) s += ' Réponses contradictoires, à cocher à la main : ' + r.contra.join(', ') + '.';
+  if (r.inconnus.length) s += ' Expéditeur non reconnu, à cocher à la main : ' + r.inconnus.join(' | ') + '.';
+  if (r.autres) s += ' ' + pl(r.autres, 'réponse') + ' pour un autre appel, non prise' + (r.autres > 1 ? 's' : '') + ' en compte.';
+  if (!r.n && !r.contra.length && !r.inconnus.length && !r.autres) s = "Aucune réponse trouvée. L'objet « RENFORT " + a.id + " ... » doit figurer dans le texte collé.";
+  dire(s, r.n && !r.contra.length && !r.inconnus.length ? '' : 'al');
+}
+
+/* ---------- Affichage ---------- */
+var ET = { OUVERT: ['En attente des réponses', 'ok'], CLOS: ['Choix à valider', 'al'], PUBLIE: ['Résultat validé', ''], ANNULE: ['Annulé', ''] };
+function etat(s) { return '<span class="etat ' + ET[s][1] + '">' + ET[s][0] + '</span>'; }
+function dire(t, c) { MSG = { t: t, c: c || '' }; voir(); var e = $('avis'); if (e) e.scrollIntoView({ block: 'nearest' }); }
+function voir() {
+  $('service').textContent = D.par.service;
+  var x = '<nav class="onglets">' + [['appels', 'Appels'], ['nouveau', 'Nouvel appel'], ['compteurs', 'Compteurs'], ['partage', 'Partage'], ['agents', 'Agents et réglages']].map(function (o) { return '<button data-a="vue" data-v="' + o[0] + '" aria-current="' + (V.v === o[0] || o[0] === 'appels' && V.v === 'detail') + '">' + o[1] + '</button>'; }).join('') + '</nav>';
+  if (!STOCK) x += '<p class="avis er">Ce navigateur ne conserve pas les données : enregistrez une sauvegarde avant de fermer.</p>';
+  if (S.attente && S.attente.gh) { $('page').innerHTML = '<div id="avis">' + (MSG ? '<p class="avis ' + MSG.c + '" role="alert">' + h(MSG.t) + '</p>' : '') + '</div>' + ghPorte(); MSG = null; return; }
+  if (S.attente) { $('page').innerHTML = '<div id="avis">' + (MSG ? '<p class="avis ' + MSG.c + '">' + h(MSG.t) + '</p>' : '') + '</div><div class="bloc"><h1>Rouvrir le dossier partagé</h1><p>Vos données communes sont dans le dossier « ' + h(S.attente.name) + ' ». Le navigateur demande votre accord à chaque ouverture : cliquez, puis autorisez la modification.</p><div class="actions"><button class="fort" data-a="rebrancher">Rouvrir le dossier</button><button class="nu" data-a="debrancher" data-sur="Travailler seul sur ce PC ?">Ne plus utiliser ce dossier</button></div></div>'; MSG = null; return; }
+  x += '<p class="doux" id="lien" style="max-width:none"></p><div id="partage"></div>';
+  x += '<div id="avis">' + (MSG ? '<p class="avis ' + MSG.c + '" role="status">' + h(MSG.t) + '</p>' : '') + '</div>'; MSG = null;
+  x += VUES[V.v]();
+  if (!S.dir && D.modif > (D.sauve || '')) x += '<p class="doux" style="margin-top:24px">' + (D.sauve ? 'Des modifications ne sont pas dans votre dernière sauvegarde (' + court(D.sauve) + ').' : 'Aucune sauvegarde pour le moment.') + ' Les données sont gardées dans ce navigateur, sur ce PC.</p>';
+  $('page').innerHTML = x; bandeau();
+}
+var VUES = {
+  appels: function () {
+    var x = '', sm = actifs().filter(function (a) { return !a.mail; });
+    if (sm.length) x += '<p class="avis al">' + pl(sm.length, 'agent') + ' sans adresse e-mail. <button class="nu" data-a="vue" data-v="agents">Compléter les adresses</button></p>';
+    if (!D.appels.length) x += '<div class="bloc"><h3>Aucun appel pour le moment</h3><p>Créez-en un : l\'outil prépare le message à envoyer aux agents.</p><button class="fort" data-a="vue" data-v="nouveau">Créer un appel</button></div>';
+    D.appels.slice().reverse().forEach(function (a) {
+      var retard = a.statut === 'OUVERT' && a.limite <= maint();
+      x += '<div class="bloc"><div class="tete"><h3>' + h(a.titre) + '</h3>' + (retard ? '<span class="etat al">Date limite passée</span>' : etat(a.statut)) + '</div><p class="doux">' + a.id + ' · réponses avant le ' + h(long(a.limite)) + ' · ' + pl(sansRep(a).length, 'agent') + ' sans réponse</p>' + a.vacs.map(function (v) { return vac(v, pl(oui(a, v).length, 'volontaire') + ' pour ' + pl(v.places, 'place')); }).join('') + '<div class="actions"><button data-a="ouvrir" data-id="' + a.id + '">Ouvrir</button></div></div>';
+    });
+    return x;
+  },
+  nouveau: function () {
+    if (!F) { F = { titre: '', limite: '', message: '', l: [] }; weekend(); }
+    return '<form class="bloc" id="fn"><h1>Nouvel appel à volontaires</h1><div class="grille"><label>Titre<input data-f="titre" required maxlength="80" value="' + h(F.titre) + '" placeholder="Renforts des 9 et 10 janvier"></label><label>Réponse avant le<input data-f="limite" type="datetime-local" required value="' + h(F.limite) + '"></label></div><label style="margin-top:14px">Message aux agents (facultatif)<textarea data-f="message" rows="3">' + h(F.message) + '</textarea></label><h2>Vacations</h2>' +
+      F.l.map(function (v, i) { var f = function (k, t, l, p) { return '<label>' + l + '<input data-i="' + i + '" data-k="' + k + '" type="' + t + '" value="' + h(v[k]) + '" ' + (p || 'required') + '></label>'; }; return '<div class="ligne">' + f('date', 'date', 'Date') + f('debut', 'time', 'Début') + f('fin', 'time', 'Fin') + f('places', 'number', 'Agents', 'min="1" max="99" required') + f('libelle', 'text', 'Motif (facultatif)', 'maxlength="60"') + '<button type="button" class="nu" data-a="oter" data-i="' + i + '" aria-label="Retirer la vacation ' + (i + 1) + '">Retirer</button></div>'; }).join('') +
+      '<div class="actions"><button type="button" data-a="weekend">Ajouter un week-end</button><button type="button" data-a="ligne">Ajouter une date</button></div><div class="actions" style="border-top:1px solid var(--trait);padding-top:16px"><button class="fort">Préparer le message</button></div></form>';
+  },
+  compteurs: function () {
+    var ans = {}; ans[new Date().getFullYear()] = 1; D.hist.forEach(function (x) { ans[x.date.slice(0, 4)] = 1; }); var c = compter(V.an, D.hist);
+    return '<div class="bloc"><div class="actions" style="margin:0 0 12px">' + Object.keys(ans).sort().reverse().map(function (y) { return '<button data-a="an" data-an="' + y + '"' + (+y === +V.an ? ' class="fort"' : '') + '>' + y + '</button>'; }).join('') + '<button data-a="xl">Télécharger le fichier Excel des agents</button></div><div class="defile"><table><thead><tr><th>Agent</th><th class="n">Total</th><th class="n">Sam.</th><th class="n">Dim.</th><th class="n">Fériés</th><th>Dernière vacation</th></tr></thead><tbody>' +
+      trie(c).map(function (a) { var o = c[a.mat]; return '<tr><td>' + h(a.nom) + '</td><td class="n"><b>' + o.total + '</b></td><td class="n">' + o.sam + '</td><td class="n">' + o.dim + '</td><td class="n">' + o.fer + '</td><td>' + court(o.der) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' +
+      '<div class="bloc"><h3>Corriger un compteur</h3><div class="actions"><select id="hm" style="width:auto;margin:0" aria-label="Agent">' + actifs().map(function (a) { return '<option value="' + h(a.mat) + '">' + h(a.nom) + '</option>'; }).join('') + '</select><input id="hd" type="date" style="width:auto;margin:0" aria-label="Date de la vacation"><button data-a="hplus">Ajouter la vacation</button></div><details><summary>Vacations de ' + V.an + '</summary><table><tbody>' +
+      D.hist.map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return +o.x.date.slice(0, 4) === +V.an; }).sort(function (p, q) { return p.x.date < q.x.date ? 1 : -1; }).map(function (o) { return '<tr><td>' + court(o.x.date) + '</td><td>' + h(agent(o.x.mat).nom) + '</td><td class="doux">' + h(o.x.org) + '</td><td><button class="nu" data-a="hmoins" data-i="' + o.i + '" data-sur="Confirmer le retrait ?">Retirer</button></td></tr>'; }).join('') + '</tbody></table></details></div>';
+  },
+  partage: function () {
+    var api = !!window.showDirectoryPicker;
+    return '<div class="bloc"><h3>Votre nom</h3><p>Il s\'affiche auprès des autres encadrants quand vous modifiez quelque chose.</p><input id="moi" value="' + h(MOI) + '" aria-label="Votre nom" style="max-width:340px"></div>' +
+      ghPartage() + (G || HEB ? '' : '<div class="bloc"><h3>Autre solution : dossier Microsoft 365</h3>' + (S.dir && !S.dir.gh ? '<p>Relié au dossier « ' + h(S.dir.name) + ' ». Chaque modification y est enregistrée, et celles de vos collègues arrivent ici toutes seules.</p><p>La synchronisation peut prendre une à deux minutes : évitez de modifier le même appel à deux en même temps.</p><div class="actions"><button data-a="debrancher" data-sur="Travailler seul sur ce PC ?">Détacher le dossier</button></div>' :
+        api ? '<p>Choisissez un dossier Teams ou SharePoint synchronisé sur votre PC, réservé aux encadrants. Le premier qui le relie y copie ses données, les autres relient ensuite le même dossier.</p><div class="actions"><button class="fort" data-a="dossier">Choisir le dossier</button></div>' : '<p>Ce navigateur ne permet pas de relier un dossier. Ouvrez l\'outil avec Microsoft Edge.</p>') +
+        '<details><summary>Si le dossier ne peut pas être relié</summary><p>Passez-vous la main avec une sauvegarde : le premier clique sur « Enregistrer une sauvegarde » et dépose le fichier dans Teams, le suivant le reprend dans « Agents et réglages ». Un seul encadrant travaille à la fois.</p></details></div>') +
+      (G ? '' : '<div class="bloc"><h3>Compteurs consultables par les agents, sans GitHub</h3><p>L\'outil tient à jour le fichier « ' + FX + ' » dans le dossier commun. Partagez ce fichier seul, en lecture, puis collez son lien ici : il sera ajouté à tous les messages envoyés aux agents.</p><label>Lien du fichier des compteurs<input data-p="lien" type="url" placeholder="https://" value="' + h(D.par.lien) + '"></label><div class="actions"><button data-a="xl">Télécharger ce fichier</button></div><p class="doux" style="margin-top:12px">Sans lien, les messages contiennent directement le tableau des compteurs.</p></div>');
+  },
+  agents: function () {
+    return '<div class="bloc"><h3>Coller les adresses d\'un coup</h3><p>Dans Outlook, copiez les destinataires d\'un message ou d\'une liste de diffusion, puis collez-les ici : chaque adresse est rattachée au bon nom.</p><textarea id="mails" rows="3" aria-label="Adresses à coller"></textarea><div class="actions"><button class="fort" data-a="mails">Rattacher les adresses</button></div></div>' +
+      '<div class="bloc"><div class="defile"><table><thead><tr><th>Actif</th><th>Matricule</th><th>Agent</th><th style="min-width:270px">Adresse professionnelle</th></tr></thead><tbody>' + D.agents.map(function (a, i) { return '<tr><td><input type="checkbox" data-ag="' + i + '" data-c="actif"' + (a.actif ? ' checked' : '') + ' aria-label="Actif ' + h(a.nom) + '"></td><td>' + h(a.mat) + '</td><td><input data-ag="' + i + '" data-c="nom" value="' + h(a.nom) + '" aria-label="Nom" style="min-width:210px"></td><td><input data-ag="' + i + '" data-c="mail" type="email" value="' + h(a.mail) + '" aria-label="Adresse de ' + h(a.nom) + '"></td></tr>'; }).join('') + '</tbody></table></div><div class="actions"><input id="am" placeholder="Matricule" aria-label="Matricule" style="width:120px;margin:0"><input id="an" placeholder="NOM Prénom" aria-label="Nom" style="width:240px;margin:0"><button data-a="agplus">Ajouter un agent</button></div></div>' +
+      '<div class="bloc"><h3>Réglages</h3><div class="grille"><label>Adresse qui reçoit les réponses<input data-p="reponse" type="email" value="' + h(D.par.reponse) + '"></label><label>Nom du service<input data-p="service" value="' + h(D.par.service) + '"></label><label>Téléphone<input data-p="contact" value="' + h(D.par.contact) + '"></label></div></div>' +
+      '<div class="bloc"><h3>Reprendre une sauvegarde</h3><p>Remplace toutes les données actuelles par celles du fichier choisi.</p><input type="file" id="reprise" accept=".json" aria-label="Fichier de sauvegarde"></div>';
+  },
+  detail: function () {
+    var a = leAppel(), x = '<button class="nu" data-a="vue" data-v="appels">Retour aux appels</button><div class="tete"><h1>' + h(a.titre) + '</h1>' + etat(a.statut) + '</div><p class="doux">' + a.id + ' · réponses avant le ' + h(long(a.limite)) + (a.cree ? ' · créé par ' + h(a.cree) : '') + (a.statut === 'PUBLIE' && a.valide ? ' · validé par ' + h(a.valide) : '') + '</p>';
+    var sm = actifs().filter(function (g) { return !g.mail; }).length;
+    function envoi(titre, qui, quoi, corps, n) { return '<section class="bloc"><h2 class="etape">' + titre + '</h2><p>Dans Outlook, ouvrez un nouveau message. Collez les adresses dans <b>Cci</b>, l\'objet, puis le message.</p>' + (sm ? '<p class="avis al">' + pl(sm, 'agent') + ' sans adresse e-mail : à compléter dans Agents et réglages.</p>' : '') + '<div class="actions" style="margin-top:0"><button data-a="cadr" data-q="' + qui + '">1. Copier les ' + n + ' adresses</button><button data-a="cobj" data-q="' + quoi + '">2. Copier l\'objet</button><button class="fort" data-a="cmsg" data-q="' + quoi + '">3. Copier le message</button></div><details><summary>Voir le message</summary><div class="apercu">' + corps + '</div></details></section>'; }
+    var nb = function (l) { return l.filter(function (g) { return g.mail; }).length; };
+    if (a.statut === 'OUVERT') {
+      x += envoi('Envoyer l\'appel', 'tous', 'appel', corpsAppel(a), nb(actifs()));
+      x += '<section class="bloc"><h2 class="etape">Enregistrer les réponses</h2>' + lecture(a) + '</section>';
+      if (sansRep(a).length) x += '<section class="bloc"><h2 class="etape">Relancer</h2><p>' + pl(sansRep(a).length, 'agent') + ' sans réponse : ' + sansRep(a).map(function (g) { return h(g.nom); }).join(', ') + '.</p><div class="actions"><button data-a="cadr" data-q="sans">1. Copier leurs adresses</button><button data-a="cobj" data-q="rappel">2. Copier l\'objet</button><button data-a="cmsg" data-q="rappel">3. Copier le rappel</button></div></section>';
+      x += '<div class="actions"><button class="fort" data-a="clore" data-sur="Clôturer et tirer au sort ?">Clôturer les inscriptions</button>';
+    } else if (a.statut !== 'ANNULE') {
+      if (a.statut === 'PUBLIE') x += envoi('Annoncer le résultat à tous', 'tous', 'resultat', corpsResultat(a), nb(actifs()));
+      x += '<p>Les agents cochés sont ceux que l\'ordre d\'équité propose. Changez les coches librement : la direction décide.</p>';
+      classer(a).forEach(function (r) {
+        var v = r.v, n = r.l.filter(function (q) { return q.choisi; }).length;
+        x += '<section class="bloc">' + vac(v, pl(r.l.length, 'volontaire') + ' pour ' + pl(v.places, 'place'));
+        x += r.l.length ? '<div class="defile"><table><thead><tr><th>Retenu</th><th class="n">Rang</th><th>Agent</th><th class="n">Total</th><th class="n">Sam.</th><th class="n">Dim.</th><th class="n">Fériés</th><th>Dernière vacation</th><th class="n">Tirage</th></tr></thead><tbody>' + r.l.map(function (q, i) { return '<tr class="' + (q.choisi ? 'pris' : '') + '"><td><input type="checkbox" data-ch="' + v.id + '" data-mat="' + h(q.mat) + '" aria-label="Retenir ' + h(q.nom) + '"' + (q.choisi ? ' checked' : '') + '></td><td class="n">' + (i + 1) + '</td><td>' + h(q.nom) + (q.occ ? ' <span class="doux">(déjà pris à la même heure)</span>' : '') + '</td><td class="n"><b>' + q.total + '</b></td><td class="n">' + q.sam + '</td><td class="n">' + q.dim + '</td><td class="n">' + q.fer + '</td><td>' + court(q.der) + '</td><td class="n">' + (q.ex ? '<b>' + q.tir + '</b>' : q.tir) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p>Aucun volontaire pour cette vacation.</p>';
+        if (n !== v.places) x += '<p class="avis al" style="margin-top:12px">' + pl(n, 'agent coché') + ' pour ' + pl(v.places, 'place') + '.</p>';
+        if (r.l.some(function (q) { return q.choisi !== q.prop; })) x += '<p class="avis al" style="margin-top:12px">Votre choix diffère de l\'ordre d\'équité. Le message ne le signale pas, mais les compteurs y figurent : une précision ci-dessous évite les questions.</p>';
+        x += '<label style="margin-top:12px">Précision visible par les agents (facultatif)<input data-com="' + v.id + '" maxlength="300" value="' + h(a.com[v.id]) + '"></label></section>';
+      });
+      x += '<details class="bloc"><summary>Corriger ou ajouter des réponses</summary>' + lecture(a) + '</details><div class="actions"><button class="fort" data-a="valider">' + (a.statut === 'PUBLIE' ? 'Valider la modification' : 'Valider le choix') + '</button>' + (a.statut === 'PUBLIE' ? '<button data-a="imprimer">Imprimer les feuilles</button>' : '');
+      if (a.statut === 'CLOS') x += '<button data-a="rouvrir">Rouvrir les inscriptions</button>';
+    } else x += a.vacs.map(function (v) { return vac(v, 'annulé'); }).join('') + '<div>';
+    if (a.statut !== 'ANNULE') x += '<button class="danger" data-a="annuler" data-sur="Confirmer l\'annulation ?">Annuler l\'appel</button>';
+    return x + '</div>';
+  }
+};
+function lecture(a) {
+  return '<p>Dans Outlook, sélectionnez les réponses « RENFORT ' + a.id + ' » dans la liste, faites Ctrl+C, puis collez ici. Vous pouvez aussi cocher directement dans le tableau.</p><textarea id="colle" rows="3" aria-label="Réponses copiées depuis Outlook"></textarea><div class="actions"><button class="fort" data-a="lire">Enregistrer ces réponses</button><label class="file doux">Ou fichiers .eml <input type="file" id="eml" accept=".eml" multiple></label></div>' +
+    '<div class="defile" style="margin-top:16px"><table class="g"><thead><tr><th>Agent</th>' + a.vacs.map(function (v) { return '<th style="text-align:center">' + J[d(v.date).getUTCDay()] + ' ' + court(v.date).slice(0, 5) + '</th>'; }).join('') + '<th style="text-align:center">Indisponible</th></tr></thead><tbody>' +
+    actifs().map(function (g) { var r = a.rep[g.mat]; return '<tr><td>' + h(g.nom) + '</td>' + a.vacs.map(function (v) { return '<td><input type="checkbox" data-rep="' + v.id + '" data-mat="' + h(g.mat) + '"' + (r && r[v.id] ? ' checked' : '') + ' aria-label="' + h(g.nom + ', ' + long(v.date)) + '"></td>'; }).join('') + '<td><input type="checkbox" data-rep="NON" data-mat="' + h(g.mat) + '"' + (r && !Object.keys(r).length ? ' checked' : '') + ' aria-label="' + h(g.nom) + ', indisponible"></td></tr>'; }).join('') + '</tbody></table></div>';
+}
+function weekend() { var x = d(F.l.map(function (l) { return l.date; }).filter(Boolean).sort().pop() || maint()); do { x = new Date(+x + 864e5); } while (x.getUTCDay() !== 6); [0, 1].forEach(function (n) { F.l.push({ date: new Date(+x + n * 864e5).toISOString().slice(0, 10), debut: '08:00', fin: '18:00', places: 1, libelle: '' }); }); }
+function telecharger(nom, txt, mime) { var u = URL.createObjectURL(new Blob([txt], { type: mime })), l = document.createElement('a'); l.href = u; l.download = nom; l.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+
+/* ---------- Gestes ---------- */
+var A = {
+  vue: function (b) { V.v = b.dataset.v; voir(); scrollTo(0, 0); },
+  ouvrir: function (b) { V.v = 'detail'; V.id = b.dataset.id; voir(); scrollTo(0, 0); },
+  an: function (b) { V.an = +b.dataset.an; voir(); },
+  weekend: function () { weekend(); voir(); }, ligne: function () { F.l.push({ date: '', debut: '08:00', fin: '18:00', places: 1, libelle: '' }); voir(); }, oter: function (b) { F.l.splice(+b.dataset.i, 1); voir(); },
+  cadr: function (b) { var l = (b.dataset.q === 'sans' ? sansRep(leAppel()) : actifs()).filter(function (g) { return g.mail; }); if (!l.length) return dire('Aucune adresse à copier : complétez-les dans Agents et réglages.', 'al'); fait(copier('', l.map(function (g) { return g.mail; }).join('; ')), pl(l.length, 'adresse') + ' copiée' + (l.length > 1 ? 's' : '') + '. Collez-les dans le champ Cci.'); },
+  cobj: function (b) { var t = { appel: 'Appel à volontaires - ', rappel: 'Rappel - ', resultat: leAppel().modifie ? 'Résultat modifié - ' : 'Résultat - ' }[b.dataset.q] + leAppel().titre; fait(copier('', t), 'Objet copié.'); },
+  cmsg: function (b) { var a = leAppel(), q = b.dataset.q, x = q === 'resultat' ? corpsResultat(a) : corpsAppel(a, q === 'rappel'); fait(copier(x, texteDe(x)), 'Message copié. Collez-le dans Outlook avec Ctrl+V, en gardant la mise en forme.'); },
+  lire: function () { bilanLecture(leAppel(), $('colle').value); },
+  clore: function () { var a = leAppel(); a.statut = 'CLOS'; tirer(a); garder(); dire('Inscriptions closes, tirage au sort effectué.'); },
+  rouvrir: function () { var a = leAppel(); a.statut = 'OUVERT'; a.choix = {}; D.hist = D.hist.filter(function (x) { return x.org !== a.id; }); garder(); dire('Inscriptions rouvertes. Les numéros déjà tirés sont conservés.'); },
+  valider: function () {
+    var a = leAppel(), r = classer(a), pris = [], err = '';
+    r.forEach(function (o) { o.l.forEach(function (q) { if (!q.choisi) return; if (pris.some(function (p) { return p.mat === q.mat && chev(p.v, o.v); })) err = q.nom + ' est retenu sur deux vacations qui se chevauchent.'; pris.push({ mat: q.mat, v: o.v }); }); });
+    if (err) return dire(err, 'er');
+    r.forEach(function (o) { a.choix[o.v.id] = o.l.filter(function (q) { return q.choisi; }).map(function (q) { return q.mat; }); });
+    if (a.statut === 'PUBLIE') a.modifie = true; a.statut = 'PUBLIE'; a.valide = MOI;
+    D.hist = D.hist.filter(function (x) { return x.org !== a.id; }).concat(pris.map(function (p) { return { date: p.v.date, mat: p.mat, org: a.id }; })); garder(); scrollTo(0, 0);
+    dire('Choix validé, compteurs mis à jour. Il reste à envoyer le résultat aux agents.');
+  },
+  annuler: function () { var a = leAppel(); a.statut = 'ANNULE'; D.hist = D.hist.filter(function (x) { return x.org !== a.id; }); garder(); dire('Appel annulé, aucune vacation comptée. Pensez à prévenir les volontaires.', 'al'); },
+  imprimer: function () { var a = leAppel(); $('papier').innerHTML = a.vacs.map(function (v) { return '<section><b>DIRECTION DE LA POLICE MUNICIPALE</b><br>' + h(D.par.service) + '<h1>' + h(long(v.date)) + (v.libelle ? '<br>' + h(v.libelle) : '') + '</h1><h2>' + heure(v.debut) + ' - ' + heure(v.fin) + ' · ' + pl(a.choix[v.id].length, 'agent') + '</h2><table><thead><tr><th>AGENTS</th><th>MATRICULES</th><th>SIGNATURES</th></tr></thead><tbody>' + a.choix[v.id].map(function (m) { return '<tr><td>' + h(agent(m).nom) + '</td><td>' + h(m) + '</td><td style="width:40%;height:52px"></td></tr>'; }).join('') + '</tbody></table></section>'; }).join(''); window.print(); },
+  hplus: function () { if (!$('hd').value) return dire('Choisissez une date.', 'al'); D.hist.push({ date: $('hd').value, mat: $('hm').value, org: 'Ajout manuel' }); V.an = +$('hd').value.slice(0, 4); garder(); dire('Vacation ajoutée.'); },
+  hmoins: function (b) { D.hist.splice(+b.dataset.i, 1); garder(); dire('Vacation retirée.'); },
+  agplus: function () { var m = deux($('am').value.trim()), n = $('an').value.trim(); if (!$('am').value.trim() || !n) return dire('Indiquez le matricule et le nom.', 'al'); if (D.agents.some(function (a) { return a.mat === m; })) return dire('Ce matricule existe déjà.', 'al'); D.agents.push({ mat: m, nom: n, mail: '', actif: true }); garder(); dire(n + ' ajouté.'); },
+  mails: function () {
+    var n = 0, non = [], vus = {}; $('mails').value.split(/[;\n]+/).forEach(function (t) { var m = t.match(/[^\s<>;,"'()]+@[^\s<>;,"'()]+/); if (!m) return; var g = reconnaitre(t, true); if (g) { if (!vus[g.mat]) n++; vus[g.mat] = 1; g.mail = m[0]; } else if (non.indexOf(m[0]) < 0) non.push(m[0]); }); garder();
+    dire(pl(n, 'adresse') + ' rattachée' + (n > 1 ? 's' : '') + '.' + (non.length ? ' À saisir à la main : ' + non.join(', ') + '.' : ''), non.length || !n ? 'al' : '');
+  },
+  xl: function () { telecharger(FX, classeur(), ''); dire('« ' + FX + ' » est dans vos téléchargements.'); },
+  dossier: function () { if (!MOI) return dire('Indiquez d\'abord votre nom.', 'al'); window.showDirectoryPicker({ mode: 'readwrite' }).then(relier, function (e) { if (e.name !== 'AbortError') dire('Ce navigateur refuse l\'accès au dossier. Utilisez la solution de secours ci-dessous.', 'er'); }); },
+  rebrancher: function () { var x = S.attente; x.requestPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') return relier(x); dire('Accès non accordé : cliquez à nouveau et choisissez d\'autoriser.', 'al'); }).catch(function () { dire('Le dossier est introuvable. Vérifiez qu\'il est bien synchronisé sur ce PC.', 'er'); }); },
+  ghCreer: function () { var p = $('gp').value.trim(), d = $('gd').value.trim(), j = $('gj').value.trim(); if (!MOI) return dire('Indiquez d\'abord votre nom.', 'al'); if (!/^[\w.-]+$/.test(p) || !/^[\w.-]+$/.test(d) || !j) return dire('Indiquez le compte, le dépôt et le jeton.', 'al'); ghCreer(p, d, j); },
+  ghEntrer: function () { var p = $('gp').value.trim(), d = $('gd').value.trim(); if (!/^[\w.-]+$/.test(p) || !/^[\w.-]+$/.test(d)) return dire('Indiquez le compte et le dépôt.', 'al'); ghEntrer(p, d, $('gc2').value, true); },
+  lienA: function () { fait(copier('', lienAgents()), 'Lien des agents copié.'); },
+  chgA: function () { var v = G.codeA; G.codeA = nouveauCode(); ghAccesChange().then(function () { dire('Nouveau lien créé, il marchera dans les 5 minutes. Envoyez-le aux agents.'); }).catch(function (e) { G.codeA = v; dire(ghErreur(e), 'er'); }); },
+  chgE: function () { if (S.sale || S.occ) return dire('Un envoi est en cours, réessayez dans quelques secondes.', 'al'); var v = G.codeE; G.codeE = nouveauCode(); S.occ = true; ghPoser('donnees.enc', G.txt, G.codeE).then(function () { G.vu = G.sha['donnees.enc']; return ghAcces(); }).then(function () { S.occ = false; var c = ghConf(); ghConf({ p: G.p, r: G.r, code: G.codeE, retenir: c && c.retenir }); dire('Nouveau code encadrants : ' + G.codeE + '. Transmettez-le à vos collègues, il marchera dans les 5 minutes.'); }).catch(function (e) { S.occ = false; G.codeE = v; S.sale = true; dire(ghErreur(e), 'er'); }); },
+  chgJ: function () { var j = $('gj2').value.trim(), v = G.jeton; if (!j) return dire('Collez le nouveau jeton.', 'al'); G.jeton = j; ghAccesChange().then(function () { S.etat = ''; dire('Jeton remplacé pour tous les encadrants.'); }).catch(function (e) { G.jeton = v; dire(ghErreur(e), 'er'); }); },
+  debrancher: function () { if (S.sale && G) return dire('Des modifications ne sont pas encore envoyées, réessayez dans quelques secondes.', 'al'); if (G || S.attente && S.attente.gh) { G = null; ghConf(null); S.dir = S.attente = null; S.etat = ''; delete D.rev; if (HEB) { D = depart(); V = { v: 'appels', id: null, an: new Date().getFullYear() }; S.attente = ICI; } else ecrire(); return dire('Vous êtes déconnecté.'); } S.dir = S.attente = null; S.etat = ''; S.conflit = false; delete D.rev; ecrire(); base('effacer'); dire('Dossier partagé détaché. Vous travaillez seul sur ce PC.', 'al'); },
+  sauver: function () { D.sauve = new Date().toISOString(); ecrire(); telecharger('Sauvegarde renforts ' + maint().slice(0, 16).replace('T', ' ').replace(':', 'h') + '.json', JSON.stringify(D), 'application/json'); dire('Sauvegarde enregistrée dans vos téléchargements. Rangez-la dans un dossier du service.'); }
+};
+function fait(ok, t) { dire(ok ? t : 'La copie a échoué : ouvrez « Voir le message », sélectionnez le texte et copiez-le avec Ctrl+C.', ok ? '' : 'er'); }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-a]'); if (!b) return;
+  if (b.dataset.sur && !b.dataset.pret) { var t = b.textContent; b.dataset.pret = 1; b.textContent = b.dataset.sur; setTimeout(function () { delete b.dataset.pret; b.textContent = t; }, 5000); return; }
+  A[b.dataset.a](b);
+});
+document.addEventListener('input', function (e) { if (e.target.id === 'moi') { MOI = e.target.value.trim().slice(0, 60); try { localStorage.setItem(CLE + '-moi', MOI); } catch (z) { } } var x = e.target.dataset, v = e.target.value; if (x.f) F[x.f] = v; if (x.k) F.l[+x.i][x.k] = v; if (x.com) { leAppel().com[x.com] = v; garder(); } if (x.p) { D.par[x.p] = v.trim(); garder(); } if (x.ag && x.c !== 'actif') { D.agents[+x.ag][x.c] = v.trim(); garder(); } });
+document.addEventListener('change', function (e) {
+  var x = e.target.dataset, c = e.target.checked, a = V.v === 'detail' ? leAppel() : null;
+  if (x.ag && x.c === 'actif') { D.agents[+x.ag].actif = c; garder(); }
+  if (x.rep) { if (x.rep === 'NON') { if (c) a.rep[x.mat] = {}; else delete a.rep[x.mat]; } else { var r = a.rep[x.mat] || {}; if (c) r[x.rep] = true; else delete r[x.rep]; if (Object.keys(r).length) a.rep[x.mat] = r; else delete a.rep[x.mat]; } if (a.statut !== 'OUVERT') tirer(a); garder(); var y = scrollY, o = !!e.target.closest('details'); voir(); if (o) $('colle').closest('details').open = true; scrollTo(0, y); }
+  if (x.ch) { var i = a.vacs.map(function (v) { return v.id; }).indexOf(x.ch), l = classer(a); a.vacs.forEach(function (v, k) { if (k === i || a.statut === 'PUBLIE') a.choix[v.id] = l[k].l.filter(function (q) { return k === i && q.mat === x.mat ? c : q.choisi; }).map(function (q) { return q.mat; }); }); if (a.statut === 'PUBLIE') { a.statut = 'CLOS'; a.modifie = true; } garder(); y = scrollY; voir(); scrollTo(0, y); }
+  if (e.target.id === 'reprise' && e.target.files[0]) e.target.files[0].text().then(function (t) { var n; try { n = JSON.parse(t); } catch (z) { } if (!n || !n.agents || !n.hist || !n.appels || !n.par) return dire('Ce fichier n\'est pas une sauvegarde de cet outil.', 'er'); n.rev = undefined; D = n; completer(); garder(); dire('Sauvegarde reprise.'); });
+  if (e.target.id === 'eml') Promise.all([].map.call(e.target.files, function (f) { return f.text(); })).then(function (l) { bilanLecture(a, l.map(function (t) { return t.split(/\r?\n\r?\n/)[0].replace(/\r?\n[ \t]+/g, ' ').split(/\r?\n/).filter(function (z) { return /^(from|subject):/i.test(z); }).join(' '); }).join('\n')); });
+});
+document.addEventListener('submit', function (e) {
+  e.preventDefault(); if (e.target.id === 'fg') { var at = S.attente; ghEntrer(at.p, at.r, $('gc').value, $('gr').checked); return; }
+  var n = maint(), er = '';
+  if (F.limite <= n) er = 'La date limite de réponse doit être dans le futur.'; if (!F.l.length) er = 'Ajoutez au moins une vacation.';
+  F.l.forEach(function (v, i) { if (v.fin <= v.debut) er = 'Vacation ' + (i + 1) + ' : horaires à vérifier.'; else if (v.date + 'T' + v.debut <= F.limite) er = 'Vacation ' + (i + 1) + ' : elle commence avant la date limite de réponse.'; });
+  if (er) return dire(er, 'er');
+  D.num++; var a = { id: 'A' + n.slice(0, 4) + '-' + ('00' + D.num).slice(-3), titre: F.titre.trim(), limite: F.limite, message: F.message.trim(), statut: 'OUVERT', rep: {}, tir: {}, choix: {}, com: {}, cree: MOI };
+  a.vacs = F.l.slice().sort(function (x, y) { return x.date + x.debut < y.date + y.debut ? -1 : 1; }).map(function (v, i) { return { id: 'V' + (i + 1), date: v.date, debut: v.debut, fin: v.fin, places: +v.places, libelle: v.libelle.trim() }; });
+  D.appels.push(a); F = null; V.v = 'detail'; V.id = a.id; garder(); dire('Appel créé. Il reste à envoyer le message aux agents.');
+});
+charger();
+/* Sur le site, le compte et le dépôt se lisent dans l'adresse : compte.github.io/depot/ */
+var ICI = HEB ? { gh: true, p: location.hostname.split('.')[0], r: location.pathname.split('/')[1] || '' } : null;
+if (HEB) S.attente = ICI;
+var CO = ghConf(); if (CO && CO.code) { S.attente = { gh: true, p: CO.p, r: CO.r }; ghEntrer(CO.p, CO.r, CO.code, CO.retenir); }
+voir();
+window.addEventListener('beforeunload', function (e) { if (S.sale) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('focus', veiller); setInterval(function () { var f = document.activeElement; if (S.sale || !f || !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) || f.type === 'checkbox') veiller(); }, 15000);
+if (!HEB && !CO) base('lire').then(function (x) { if (!x || !x.queryPermission) return; x.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') relier(x); else { S.attente = x; voir(); } }); });
+</script></body></html>

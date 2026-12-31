@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Renforts week-end</title>
+<style>
+:root{--marine:#0B1F3F;--rouge:#C8102E;--fond:#EEF1F5;--papier:#fff;--encre:#17212E;--gris:#566274;--trait:#CDD5DF;--pale:#E3E9F1;--ok:#17603F;--okf:#E2F1E9;--al:#8A4B00;--alf:#FCF0DD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--marine);color:#fff;border-bottom:5px solid var(--rouge)}
+.haut{max-width:1000px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.haut img{height:52px;width:auto}
+.haut div{flex:1;min-width:180px}
+.haut b{display:block;font-size:20px;line-height:1.25}.haut span{font-size:14px;color:#C9D4E4}
+header button{background:none;border:1px solid #6F83A3;color:#fff}
+main{max-width:1000px;margin:auto;padding:24px 20px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:36px 0 12px}
+h3{font-size:17px;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+.doux{color:var(--gris);font-size:14px}
+.bloc{background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:20px;margin:0 0 16px}
+button,.lien{font:inherit;font-weight:600;border-radius:4px;border:1px solid var(--marine);background:#fff;color:var(--marine);padding:10px 16px;min-height:44px;cursor:pointer}
+button.fort{background:var(--marine);color:#fff}
+button.danger{border-color:var(--rouge);color:var(--rouge)}
+button.nu{border-color:transparent;background:none;text-decoration:underline;padding:10px 4px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #3C7DD9;outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+label{font-weight:600;font-size:15px;display:block}
+input,textarea,select{font:inherit;width:100%;min-height:44px;padding:9px 11px;border:1px solid #98A5B6;border-radius:4px;background:#fff;color:inherit;font-weight:400;margin-top:4px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--marine);flex:none}
+.grille{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.vac{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--trait)}
+.vac:first-of-type{border-top:0}
+label.vac{font-weight:400;font-size:16px;cursor:pointer}
+.jour{flex:none;width:58px;text-align:center;border:1px solid var(--marine);border-radius:4px;overflow:hidden;background:#fff;line-height:1.1}
+.jour i{display:block;background:var(--marine);color:#fff;font-style:normal;font-size:12px;padding:3px 0;font-weight:600}
+.jour.D i,.jour.F i{background:var(--rouge)}
+.jour.D,.jour.F{border-color:var(--rouge)}
+.jour b{display:block;font-size:23px;padding-top:4px}.jour u{display:block;text-decoration:none;font-size:12px;padding-bottom:4px;color:var(--gris)}
+.vac>div:not(.jour){flex:1;min-width:0}
+.vac strong{display:block}
+.etat{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:3px;background:var(--pale);color:var(--marine);white-space:nowrap}
+.etat.ok{background:var(--okf);color:var(--ok)}.etat.al{background:var(--alf);color:var(--al)}
+.avis{padding:12px 16px;border-radius:4px;background:var(--okf);color:var(--ok);margin:0 0 16px;max-width:none}
+.avis.al{background:var(--alf);color:var(--al)}.avis.er{background:#FBE6E9;color:#94091F}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--gris);font-weight:600;border-bottom:2px solid var(--marine);padding:6px 10px 6px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--trait);padding:9px 10px 9px 0}
+.n{text-align:right;padding-right:16px}
+tr.moi td{background:#F3F6FA;font-weight:600}tr.pris td{background:var(--okf)}
+.tete{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.onglets{display:flex;gap:4px;margin:0 0 20px;border-bottom:1px solid var(--trait);flex-wrap:wrap}
+.onglets button{border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--gris)}
+.onglets button[aria-current=true]{color:var(--marine);border-color:var(--rouge)}
+details summary{cursor:pointer;font-weight:600;padding:8px 0}
+.ligne{display:grid;gap:10px;grid-template-columns:1.4fr 1fr 1fr .8fr 1.6fr auto;align-items:end;padding:12px 0;border-top:1px solid var(--trait)}
+#attente{position:fixed;left:0;right:0;top:0;height:4px;background:var(--rouge);transform-origin:left;display:none;animation:va 1.2s infinite}
+@keyframes va{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#attente{animation:none}}
+@media(max-width:720px){.ligne{grid-template-columns:1fr 1fr}main{padding:18px 14px 50px}.bloc{padding:16px 14px}h1{font-size:23px}}
+#papier{display:none}
+@media print{body{background:#fff}header,main,.demo{display:none!important}#papier{display:block}#papier section{break-after:page}#papier section:last-child{break-after:auto}#papier td,#papier th{border:1px solid #000;padding:9px;color:#000}#papier h1{border:1px solid #000;padding:12px;text-align:center;font-size:20px;margin:24px 0 10px}#papier h2{text-align:center;margin:0 0 20px}}
+
+.lien{display:inline-block;text-decoration:none;margin:0 8px 8px 0}.lien.fort{background:var(--marine);color:#fff}</style></head><body>
+<header><div class="haut"><div><b>Renforts week-end</b><span id="service">Espace agents</span></div></div></header><main id="page"><p>Chargement…</p></main>
+<script>
+/* ---------- Chiffrement : le code sert à fabriquer la clé (PBKDF2), les données sont chiffrées en AES-256-GCM ---------- */
+var ITER = 310000;
+function b64(u) { var s = '', i; for (i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
+function de64(s) { return Uint8Array.from(atob(s.replace(/\s/g, '')), function (c) { return c.charCodeAt(0); }); }
+function codeNet(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function nouveauCode() { var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = ''; while (r.length < 20) { var o = crypto.getRandomValues(new Uint8Array(1))[0]; if (o < 248) r += a[o % 31]; } return r.match(/.{4}/g).join('-'); }
+async function cle(code, sel) { var k = await crypto.subtle.importKey('raw', new TextEncoder().encode(codeNet(code)), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sel, iterations: ITER }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function chiffrer(txt, code) { var s = crypto.getRandomValues(new Uint8Array(16)), v = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: v }, await cle(code, s), new TextEncoder().encode(txt)); return JSON.stringify({ v: 1, s: b64(s), i: b64(v), d: b64(new Uint8Array(c)) }); }
+async function dechiffrer(t, code) { var o = JSON.parse(t); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: de64(o.i) }, await cle(code, de64(o.s)), de64(o.d))); }
+var BR = 'donnees';
+/* Lecture publique (contenu chiffré) : serveur de fichiers de GitHub, puis API en secours. */
+async function lirePublic(p, r, nom) {
+  try { var x = await fetch('https://raw.githubusercontent.com/' + p + '/' + r + '/' + BR + '/' + nom, { cache: 'no-store' }); if (x.ok) return await x.text(); } catch (e) { }
+  var y = await fetch('https://api.github.com/repos/' + p + '/' + r + '/contents/' + nom + '?ref=' + BR, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+  if (y.status === 404) throw new Error('ABSENT'); if (!y.ok) throw new Error('RESEAU');
+  return new TextDecoder().decode(de64((await y.json()).content));
+}
+
+var J = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], JL = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+var M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], MC = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+var P = location.hostname.split('.')[0], R = location.pathname.split('/')[1] || '', K = 'renforts-agents', X = null, AN = null;
+function $(i) { return document.getElementById(i); }
+function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function d(iso) { var p = iso.slice(0, 10).split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); }
+function heure(t) { return t.replace(':', 'h'); }
+function long(iso) { var x = d(iso); return JL[x.getUTCDay()] + ' ' + (x.getUTCDate() === 1 ? '1er' : x.getUTCDate()) + ' ' + M[x.getUTCMonth()] + ' ' + x.getUTCFullYear() + (iso.length > 10 ? ' à ' + heure(iso.slice(11, 16)) : ''); }
+function creneau(v) { return long(v.date) + ', ' + heure(v.debut) + ' - ' + heure(v.fin) + (v.libelle ? ' (' + v.libelle + ')' : ''); }
+function pl(n, m) { return n + ' ' + m + (n > 1 ? 's' : ''); }
+function vac(v, bas) { var x = d(v.date), j = x.getUTCDay(); return '<div class="vac"><div class="jour ' + (j === 0 ? 'D' : '') + '" aria-hidden="true"><i>' + J[j] + '</i><b>' + x.getUTCDate() + '</b><u>' + MC[x.getUTCMonth()] + '</u></div><div><strong>' + h(long(v.date)) + ', ' + heure(v.debut) + ' - ' + heure(v.fin) + '</strong><span class="doux">' + h(v.libelle ? v.libelle + ' · ' : '') + bas + '</span></div></div>'; }
+function rep(o, c, corps, txt, fort) { return '<a class="lien ' + (fort ? 'fort' : '') + '" href="' + h('mailto:' + X.reponse + '?subject=' + encodeURIComponent('RENFORT ' + o.id + ' ' + c) + '&body=' + encodeURIComponent(corps + "\r\n\r\nMerci de ne pas modifier l'objet de ce message.")) + '">' + h(txt) + '</a>'; }
+function porte(m) {
+  $('page').innerHTML = (m ? '<p class="avis al" role="alert">' + h(m) + '</p>' : '') + '<div class="bloc"><h1>Compteurs et agents retenus</h1><p>Ouvrez cette page avec le lien reçu par mail, ou saisissez le code du service.</p><form id="f"><label>Code<input id="c" required autocomplete="off" style="max-width:380px"></label><div class="actions"><button class="fort">Voir</button></div></form></div>';
+  $('f').onsubmit = function (e) { e.preventDefault(); ouvrir($('c').value); };
+}
+async function ouvrir(code) {
+  $('page').innerHTML = '<p>Chargement…</p>';
+  try { X = JSON.parse(await dechiffrer(await lirePublic(P, R, 'compteurs.enc'), code)); } catch (e) {
+    if (e.name === 'OperationError') { try { localStorage.removeItem(K); } catch (z) { } return porte('Ce lien ou ce code n\'est plus valable. Utilisez celui du dernier mail reçu.'); }
+    return porte(e.message === 'ABSENT' ? 'Aucune donnée publiée pour le moment.' : 'Les données ne sont pas joignables. Vérifiez votre connexion, ou essayez depuis votre téléphone.');
+  }
+  try { localStorage.setItem(K, code); } catch (z) { } voir();
+}
+function voir() {
+  var n = new Date(), l = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 16), x = '', o = X.ouverts.filter(function (a) { return a.limite > l; });
+  $('service').textContent = X.service; AN = AN || (X.compteurs[n.getFullYear()] ? String(n.getFullYear()) : Object.keys(X.compteurs)[0]);
+  x += '<h2 style="margin-top:0">Appels à volontaires</h2>' + (o.length ? '' : '<div class="bloc"><p style="margin:0">Aucun appel ouvert en ce moment.</p></div>');
+  o.forEach(function (a) {
+    x += '<div class="bloc"><h3>' + h(a.titre) + '</h3><p class="doux">Réponse avant le ' + h(long(a.limite)) + '</p>' + (a.message ? '<p style="white-space:pre-line">' + h(a.message) + '</p>' : '') + a.vacs.map(function (v) { return vac(v, pl(v.places, 'agent')); }).join('') + '<p style="margin-top:12px">Choisissez, puis appuyez sur Envoyer dans votre messagerie professionnelle :</p>' +
+      (a.vacs.length > 1 ? rep(a, 'TOUT OUI', 'Je suis volontaire pour toutes les dates proposées.', 'Volontaire pour toutes les dates', true) : '') + a.vacs.map(function (v) { return rep(a, v.id + ' OUI', 'Je suis volontaire : ' + creneau(v) + '.', 'Volontaire ' + (a.vacs.length > 1 ? 'seulement ' : '') + 'le ' + long(v.date), true); }).join('') + rep(a, 'NON', 'Je ne suis pas disponible pour cet appel.', 'Je ne suis pas disponible') + '</div>';
+  });
+  x += '<h2>Compteurs du service</h2><div class="bloc"><div class="actions" style="margin:0 0 12px">' + Object.keys(X.compteurs).sort().reverse().map(function (y) { return '<button data-an="' + h(y) + '"' + (y === AN ? ' class="fort" aria-pressed="true"' : '') + '>' + h(y) + '</button>'; }).join('') + '</div><div class="defile"><table><thead><tr><th>Agent</th><th class="n">Total</th><th class="n">Sam.</th><th class="n">Dim.</th><th class="n">Fériés</th></tr></thead><tbody>' +
+    X.compteurs[AN].map(function (c) { return '<tr><td>' + h(c[0]) + '</td><td class="n"><b>' + +c[1] + '</b></td><td class="n">' + +c[2] + '</td><td class="n">' + +c[3] + '</td><td class="n">' + +c[4] + '</td></tr>'; }).join('') + '</tbody></table></div><p class="doux" style="margin-top:14px">Les volontaires sont classés selon le nombre de vacations dans l\'année, puis la date de la dernière vacation, puis un tirage au sort. Ce classement est indicatif : le choix final appartient à la direction.</p></div>';
+  x += '<h2>Agents retenus</h2>' + (X.resultats.length ? '' : '<div class="bloc"><p style="margin:0">Aucun résultat publié pour le moment.</p></div>');
+  X.resultats.forEach(function (a) { x += '<div class="bloc"><h3>' + h(a.titre) + '</h3>' + a.vacs.map(function (v) { return vac(v, pl(v.nb, 'volontaire') + ' pour ' + pl(v.places, 'place')) + '<p>' + (v.noms.length ? 'Retenu' + (v.noms.length > 1 ? 's' : '') + ' : <b>' + v.noms.map(h).join(', ') + '</b>' : 'Aucun agent retenu') + (v.com ? '<br><span class="doux">Précision de la direction : ' + h(v.com) + '</span>' : '') + '</p>'; }).join('') + '</div>'; });
+  $('page').innerHTML = x + '<p class="doux">' + h(X.service) + ' - ' + h(X.contact) + '</p>';
+}
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-an]'); if (b) { var y = scrollY; AN = b.dataset.an; voir(); scrollTo(0, y); } });
+function debut() { var c = location.hash.slice(1); if (!c) try { c = localStorage.getItem(K); } catch (e) { } if (c) ouvrir(c); else porte(); }
+window.addEventListener('hashchange', debut); debut();
+</script></body></html>
